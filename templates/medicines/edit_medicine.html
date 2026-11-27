@@ -1,0 +1,486 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+Edit {{ medicine.name }} | MediCare
+{% endblock %}
+
+
+{% block content %}
+
+<div class="form-page">
+
+
+    <!-- HEADER -->
+
+    <div class="form-page-header">
+
+        <a
+            href="{% url 'medicine_detail' medicine.pk %}"
+            class="back-link">
+
+            ← Back to Medicine Details
+
+        </a>
+
+
+        <span class="page-label">
+            INVENTORY
+        </span>
+
+
+        <h1>
+            Edit Medicine
+        </h1>
+
+
+        <p>
+            Update the information for {{ medicine.name }}.
+        </p>
+
+    </div>
+
+
+    <!-- FORM -->
+
+    <div class="form-card">
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+            novalidate>
+
+            {% csrf_token %}
+
+
+            <!-- BASIC INFORMATION -->
+
+            <div class="form-section">
+
+                <div class="form-section-header">
+
+                    <div class="section-number">
+                        01
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Basic Information
+                        </h2>
+
+                        <p>
+                            Update the medicine information.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Medicine Name
+                            <span>*</span>
+                        </label>
+
+                        {{ form.name }}
+
+                        {% if form.name.errors %}
+
+                            <div class="form-error">
+                                {{ form.name.errors.0 }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Generic Name
+                        </label>
+
+                        {{ form.generic_name }}
+
+                        {% if form.generic_name.errors %}
+
+                            <div class="form-error">
+                                {{ form.generic_name.errors.0 }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Category
+                            <span>*</span>
+                        </label>
+
+                        {{ form.category }}
+
+                        {% if form.category.errors %}
+
+                            <div class="form-error">
+                                {{ form.category.errors.0 }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Manufacturer
+                        </label>
+
+                        {{ form.manufacturer }}
+
+                        {% if form.manufacturer.errors %}
+
+                            <div class="form-error">
+                                {{ form.manufacturer.errors.0 }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Batch Number
+                            <span>*</span>
+                        </label>
+
+                        {{ form.batch_number }}
+
+                        {% if form.batch_number.errors %}
+
+                            <div class="form-error">
+                                {{ form.batch_number.errors.0 }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRICING -->
+
+            <div class="form-section">
+
+                <div class="form-section-header">
+
+                    <div class="section-number">
+                        02
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Pricing & Inventory
+                        </h2>
+
+                        <p>
+                            Update prices and stock levels.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Purchase Price
+                            <span>*</span>
+                        </label>
+
+                        <div class="input-prefix">
+
+                            <span>₹</span>
+
+                            {{ form.purchase_price }}
+
+                        </div>
+
+                        {% if form.purchase_price.errors %}
+
+                            <div class="form-error">
+                                {{ form.purchase_price.errors.0 }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Selling Price
+                            <span>*</span>
+                        </label>
+
+                        <div class="input-prefix">
+
+                            <span>₹</span>
+
+                            {{ form.selling_price }}
+
+                        </div>
+
+                        {% if form.selling_price.errors %}
+
+                            <div class="form-error">
+                                {{ form.selling_price.errors.0 }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Stock Quantity
+                            <span>*</span>
+                        </label>
+
+                        {{ form.stock_quantity }}
+
+                        {% if form.stock_quantity.errors %}
+
+                            <div class="form-error">
+                                {{ form.stock_quantity.errors.0 }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Minimum Stock Level
+                        </label>
+
+                        {{ form.minimum_stock }}
+
+                        <small class="form-help">
+                            Used to determine low-stock status.
+                        </small>
+
+                        {% if form.minimum_stock.errors %}
+
+                            <div class="form-error">
+                                {{ form.minimum_stock.errors.0 }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DATES -->
+
+            <div class="form-section">
+
+                <div class="form-section-header">
+
+                    <div class="section-number">
+                        03
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Manufacturing & Expiry
+                        </h2>
+
+                        <p>
+                            Update the medicine dates.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Manufacture Date
+                        </label>
+
+                        {{ form.manufacture_date }}
+
+                        {% if form.manufacture_date.errors %}
+
+                            <div class="form-error">
+                                {{ form.manufacture_date.errors.0 }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Expiry Date
+                            <span>*</span>
+                        </label>
+
+                        {{ form.expiry_date }}
+
+                        {% if form.expiry_date.errors %}
+
+                            <div class="form-error">
+                                {{ form.expiry_date.errors.0 }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ADDITIONAL INFORMATION -->
+
+            <div class="form-section">
+
+                <div class="form-section-header">
+
+                    <div class="section-number">
+                        04
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Additional Information
+                        </h2>
+
+                        <p>
+                            Update the description or image.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <div class="form-group full-width">
+
+                        <label>
+                            Description
+                        </label>
+
+                        {{ form.description }}
+
+                        {% if form.description.errors %}
+
+                            <div class="form-error">
+                                {{ form.description.errors.0 }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label>
+                            Medicine Image
+                        </label>
+
+                        {{ form.image }}
+
+                        {% if form.image.errors %}
+
+                            <div class="form-error">
+                                {{ form.image.errors.0 }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+
+            <div class="form-actions">
+
+                <a
+                    href="{% url 'medicine_detail' medicine.pk %}"
+                    class="secondary-button">
+
+                    Cancel
+
+                </a>
+
+
+                <button
+                    type="submit"
+                    class="primary-button submit-button">
+
+                    ✓
+
+                    Save Changes
+
+                </button>
+
+            </div>
+
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

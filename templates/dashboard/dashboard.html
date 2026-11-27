@@ -1,0 +1,308 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Dashboard | MediCare
+{% endblock %}
+
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <span class="page-label">
+            OVERVIEW
+        </span>
+
+        <h1>
+            Welcome back, Admin 👋
+        </h1>
+
+        <p>
+            Here's what's happening with your medical store today.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+
+        <div class="stat-icon medicine-icon">
+            +
+        </div>
+
+        <div>
+
+            <span>
+                Total Medicines
+            </span>
+
+            <strong>
+                {{ total_medicines }}
+            </strong>
+
+            <small>
+                Active inventory
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon stock-icon">
+            ◉
+        </div>
+
+        <div>
+
+            <span>
+                Total Stock
+            </span>
+
+            <strong>
+                {{ total_stock }}
+            </strong>
+
+            <small>
+                Units available
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon sales-icon">
+            ₹
+        </div>
+
+        <div>
+
+            <span>
+                Today's Sales
+            </span>
+
+            <strong>
+                ₹{{ todays_sales_amount|floatformat:2 }}
+            </strong>
+
+            <small>
+                 {{ todays_sales_count }} completed sale{{ todays_sales_count|pluralize }}
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon warning-icon">
+            !
+        </div>
+
+        <div>
+
+            <span>
+                Low Stock
+            </span>
+
+            <strong>
+               {{ low_stock_count }}
+            </strong>
+
+            <small>
+                Needs attention
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="dashboard-grid">
+
+    <div class="dashboard-card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h3>
+                    Low Stock Medicines
+                </h3>
+
+                <p>
+                    Medicines that need restocking
+                </p>
+
+            </div>
+
+            <a href="#">
+                View all
+            </a>
+
+        </div>
+
+
+        {% for medicine in low_stock_medicines %}
+
+<div class="medicine-row">
+
+    <div class="medicine-info">
+
+        <div class="medicine-avatar">
+            {{ medicine.name|first|upper }}
+        </div>
+
+        <div>
+
+            <strong>
+                {{ medicine.name }}
+            </strong>
+
+            <span>
+                {{ medicine.category.name }}
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <span class="stock-badge danger">
+
+        {{ medicine.stock_quantity }} left
+
+    </span>
+
+</div>
+
+{% empty %}
+
+<div class="empty-state">
+
+    <div class="empty-icon">
+        ✓
+    </div>
+
+    <p>
+        All medicines are sufficiently stocked.
+    </p>
+
+</div>
+
+{% endfor %}
+
+    </div>
+
+
+    <div class="dashboard-card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h3>
+                    Recent Sales
+                </h3>
+
+                <p>
+                    Latest transactions
+                </p>
+
+            </div>
+
+            <a href="#">
+                View all
+            </a>
+
+        </div>
+
+
+        <div class="sale-row">
+
+            <div>
+
+                <strong>
+                    INV-2026-TEST-001
+                </strong>
+
+                <span>
+                    Tanuja Pagare
+                </span>
+
+            </div>
+
+
+            {% for sale in recent_sales %}
+
+<div class="sale-row">
+
+    <div>
+
+        <strong>
+            {{ sale.invoice_number }}
+        </strong>
+
+        <span>
+
+            {% if sale.customer %}
+                {{ sale.customer.name }}
+            {% else %}
+                Walk-in Customer
+            {% endif %}
+
+        </span>
+
+    </div>
+
+
+    <div class="sale-right">
+
+        <strong>
+            ₹{{ sale.grand_total|floatformat:2 }}
+        </strong>
+
+        <span class="payment-badge">
+            {{ sale.get_payment_method_display }}
+        </span>
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<div class="empty-state">
+
+    <div class="empty-icon">
+        —
+    </div>
+
+    <p>
+        No sales recorded yet.
+    </p>
+
+</div>
+
+{% endfor %}
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

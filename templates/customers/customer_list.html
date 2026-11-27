@@ -1,0 +1,321 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+Customers | MediCare
+{% endblock %}
+
+
+{% block content %}
+
+<div class="page-header customer-page-header">
+
+    <div>
+
+        <span class="page-label">
+            CUSTOMERS
+        </span>
+
+        <h1>
+            Customers
+        </h1>
+
+        <p>
+            Manage your pharmacy customers and their information.
+        </p>
+
+    </div>
+
+
+    <a
+        href="{% url 'add_customer' %}"
+        class="primary-button">
+
+        <span>+</span>
+
+        Add Customer
+
+    </a>
+
+</div>
+
+
+<!-- SEARCH -->
+
+<div class="filter-card">
+
+    <form
+        method="GET"
+        class="customer-search-form">
+
+
+        <div class="search-field">
+
+            <span class="search-symbol">
+                ⌕
+            </span>
+
+            <input
+                type="text"
+                name="search"
+                value="{{ search_query }}"
+                placeholder="Search by name, phone, email or city..."
+            >
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="filter-button">
+
+            Search
+
+        </button>
+
+
+        {% if search_query %}
+
+            <a
+                href="{% url 'customer_list' %}"
+                class="clear-filter">
+
+                Clear
+
+            </a>
+
+        {% endif %}
+
+
+    </form>
+
+</div>
+
+
+<!-- CUSTOMER TABLE -->
+
+<div class="table-card">
+
+
+    <div class="table-header">
+
+        <div>
+
+            <h3>
+                Customer Directory
+            </h3>
+
+            <p>
+                {{ customers|length }}
+                customer{{ customers|length|pluralize }}
+                displayed
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+        <table class="medicine-table customer-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        CUSTOMER
+                    </th>
+
+                    <th>
+                        PHONE
+                    </th>
+
+                    <th>
+                        EMAIL
+                    </th>
+
+                    <th>
+                        LOCATION
+                    </th>
+
+                    <th>
+                        ACTION
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+
+                {% for customer in customers %}
+
+                <tr>
+
+
+                    <!-- CUSTOMER -->
+
+                    <td>
+
+                        <div class="medicine-table-info">
+
+                            <div class="customer-table-avatar">
+
+                                {{ customer.name|first|upper }}
+
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    {{ customer.name }}
+                                </strong>
+
+                                <span>
+                                    Customer #{{ customer.pk }}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- PHONE -->
+
+                    <td>
+
+                        <span class="customer-contact">
+
+                            {{ customer.phone }}
+
+                        </span>
+
+                    </td>
+
+
+                    <!-- EMAIL -->
+
+                    <td>
+
+                        {% if customer.email %}
+
+                            <span class="customer-contact">
+
+                                {{ customer.email }}
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="muted-value">
+                                —
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- LOCATION -->
+
+                    <td>
+
+                        {% if customer.city %}
+
+                            <span class="customer-contact">
+
+                                {{ customer.city }}
+
+                                {% if customer.state %}
+                                    , {{ customer.state }}
+                                {% endif %}
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="muted-value">
+                                —
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- ACTION -->
+
+                    <td>
+
+                        <div class="table-actions">
+
+                            <a
+                                href="{% url 'customer_detail' customer.pk %}"
+                                class="action-button view-action"
+                                title="View">
+
+                                👁
+
+                            </a>
+
+
+                            <a
+                                href="{% url 'edit_customer' customer.pk %}"
+                                class="action-button edit-action"
+                                title="Edit">
+
+                                ✎
+
+                            </a>
+
+                        </div>
+
+                    </td>
+
+
+                </tr>
+
+
+                {% empty %}
+
+                <tr>
+
+                    <td
+                        colspan="5"
+                        class="table-empty">
+
+                        <div class="empty-table-icon">
+                            👤
+                        </div>
+
+                        <strong>
+                            No customers found
+                        </strong>
+
+                        <span>
+                            Try another search or add a new customer.
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

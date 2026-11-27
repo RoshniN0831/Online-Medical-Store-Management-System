@@ -1,0 +1,425 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+Medicines | MediCare
+{% endblock %}
+
+
+{% block content %}
+
+<div class="page-header medicine-page-header">
+
+    <div>
+
+        <span class="page-label">
+            INVENTORY
+        </span>
+
+        <h1>
+            Medicines
+        </h1>
+
+        <p>
+            Manage your pharmacy inventory and stock levels.
+        </p>
+
+    </div>
+
+
+    <a href="{% url 'add_medicine' %}"
+       class="primary-button">
+        <span>+</span>
+
+        Add Medicine
+
+    </a>
+
+</div>
+
+
+<!-- FILTER BAR -->
+
+<div class="filter-card">
+
+    <form method="GET"
+          class="filter-form">
+
+
+        <!-- SEARCH -->
+
+        <div class="search-field">
+
+            <span class="search-symbol">
+                ⌕
+            </span>
+
+            <input
+                type="text"
+                name="search"
+                value="{{ search_query }}"
+                placeholder="Search medicines..."
+            >
+
+        </div>
+
+
+        <!-- CATEGORY -->
+
+        <div class="select-field">
+
+            <select name="category">
+
+                <option value="">
+                    All Categories
+                </option>
+
+
+                {% for category in categories %}
+
+                    <option
+                        value="{{ category.id }}"
+                        {% if category_filter == category.id|stringformat:"s" %}
+                            selected
+                        {% endif %}
+                    >
+
+                        {{ category.name }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <!-- STOCK -->
+
+        <div class="select-field">
+
+            <select name="stock">
+
+                <option value="">
+                    All Stock
+                </option>
+
+                <option
+                    value="low"
+                    {% if stock_filter == 'low' %}
+                        selected
+                    {% endif %}
+                >
+                    Low Stock
+                </option>
+
+                <option
+                    value="out"
+                    {% if stock_filter == 'out' %}
+                        selected
+                    {% endif %}
+                >
+                    Out of Stock
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="filter-button">
+
+            Filter
+
+        </button>
+
+
+        {% if search_query or category_filter or stock_filter %}
+
+            <a
+                href="{% url 'medicine_list' %}"
+                class="clear-filter">
+
+                Clear
+
+            </a>
+
+        {% endif %}
+
+
+    </form>
+
+</div>
+
+
+<!-- MEDICINE TABLE -->
+
+<div class="table-card">
+
+
+    <div class="table-header">
+
+        <div>
+
+            <h3>
+                Medicine Inventory
+            </h3>
+
+            <p>
+                {{ medicines|length }} medicine{{ medicines|length|pluralize }}
+                displayed
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+        <table class="medicine-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        MEDICINE
+                    </th>
+
+                    <th>
+                        CATEGORY
+                    </th>
+
+                    <th>
+                        MANUFACTURER
+                    </th>
+
+                    <th>
+                        SELLING PRICE
+                    </th>
+
+                    <th>
+                        STOCK
+                    </th>
+
+                    <th>
+                        STATUS
+                    </th>
+
+                    <th>
+                        ACTION
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+
+                {% for medicine in medicines %}
+
+                <tr>
+
+
+                    <!-- MEDICINE -->
+
+                    <td>
+
+                        <div class="medicine-table-info">
+
+                            <div class="medicine-table-avatar">
+
+                                {{ medicine.name|first|upper }}
+
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    {{ medicine.name }}
+                                </strong>
+
+                                <span>
+                                    {{ medicine.generic_name }}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- CATEGORY -->
+
+                    <td>
+
+                        <span class="category-text">
+
+                            {{ medicine.category.name }}
+
+                        </span>
+
+                    </td>
+
+
+                    <!-- MANUFACTURER -->
+
+                    <td>
+
+                        <span class="manufacturer-text">
+
+                            {{ medicine.manufacturer }}
+
+                        </span>
+
+                    </td>
+
+
+                    <!-- PRICE -->
+
+                    <td>
+
+                        <strong class="price-text">
+
+                            ₹{{ medicine.selling_price|floatformat:2 }}
+
+                        </strong>
+
+                    </td>
+
+
+                    <!-- STOCK -->
+
+                    <td>
+
+                        <strong>
+
+                            {{ medicine.stock_quantity }}
+
+                        </strong>
+
+                        <span class="stock-unit">
+                            units
+                        </span>
+
+                    </td>
+
+
+                    <!-- STATUS -->
+
+                    <td>
+
+                        {% if medicine.stock_quantity == 0 %}
+
+                            <span class="status-badge out-stock">
+
+                                <span class="status-dot"></span>
+
+                                Out of Stock
+
+                            </span>
+
+
+                        {% elif medicine.stock_quantity <= medicine.minimum_stock %}
+
+                            <span class="status-badge low-stock">
+
+                                <span class="status-dot"></span>
+
+                                Low Stock
+
+                            </span>
+
+
+                        {% else %}
+
+                            <span class="status-badge in-stock">
+
+                                <span class="status-dot"></span>
+
+                                In Stock
+
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- ACTION -->
+
+                    <td>
+
+                        <div class="table-actions">
+
+                            <a
+                               href="{% url 'medicine_detail' medicine.pk %}"
+                               class="action-button view-action"
+                               title="View">
+
+                                👁
+
+                            </a>
+
+
+                            <a
+                                href="{% url 'edit_medicine' medicine.pk %}"
+                                class="action-button edit-action"
+                                title="Edit">
+
+                                ✎
+
+                            </a>
+
+                        </div>
+
+                    </td>
+
+
+                </tr>
+
+
+                {% empty %}
+
+                <tr>
+
+                    <td
+                        colspan="7"
+                        class="table-empty">
+
+                        <div class="empty-table-icon">
+                            💊
+                        </div>
+
+                        <strong>
+                            No medicines found
+                        </strong>
+
+                        <span>
+                            Try changing your search or filters.
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

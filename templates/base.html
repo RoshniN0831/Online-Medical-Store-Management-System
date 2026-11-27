@@ -1,0 +1,244 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}MediCare{% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    {% block extra_css %}
+    {% endblock %}
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                +
+            </div>
+
+            <div>
+                <h2>MediCare</h2>
+                <span>Medical Store</span>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+            <a href="#"
+               class="nav-link active">
+
+                <span class="nav-icon">⌂</span>
+
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="#"
+               class="nav-link">
+
+                <span class="nav-icon">▣</span>
+
+                <span>Medicines</span>
+
+            </a>
+
+
+            <a href="#"
+               class="nav-link">
+
+                <span class="nav-icon">▤</span>
+
+                <span>Categories</span>
+
+            </a>
+
+
+            <a href="#"
+               class="nav-link">
+
+                <span class="nav-icon">◉</span>
+
+                <span>Suppliers</span>
+
+            </a>
+
+
+            <p class="nav-title section-title">
+                MANAGEMENT
+            </p>
+
+
+            <a href="#"
+               class="nav-link">
+
+                <span class="nav-icon">↓</span>
+
+                <span>Purchases</span>
+
+            </a>
+
+
+            <a href="#"
+               class="nav-link">
+
+                <span class="nav-icon">♙</span>
+
+                <span>Customers</span>
+
+            </a>
+
+
+            <a href="#"
+               class="nav-link">
+
+                <span class="nav-icon">▱</span>
+
+                <span>Sales</span>
+
+            </a>
+
+
+            <a href="#"
+               class="nav-link">
+
+                <span class="nav-icon">▥</span>
+
+                <span>Reports</span>
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="#"
+               class="nav-link">
+
+                <span class="nav-icon">⚙</span>
+
+                <span>Settings</span>
+
+            </a>
+
+            <a href="#"
+               class="nav-link logout-link">
+
+                <span class="nav-icon">↪</span>
+
+                <span>Logout</span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <button class="mobile-menu"
+                    id="mobileMenu">
+                ☰
+            </button>
+
+
+            <div class="topbar-search">
+
+                <span>⌕</span>
+
+                <input type="text"
+                       placeholder="Search medicines, customers...">
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+                <button class="icon-button">
+                    ♧
+                </button>
+
+                <div class="profile">
+
+                    <div class="avatar">
+                        A
+                    </div>
+
+                    <div class="profile-info">
+
+                        <strong>
+                            Admin
+                        </strong>
+
+                        <span>
+                            Administrator
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            {% block content %}
+            {% endblock %}
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="{% static 'js/main.js' %}">
+</script>
+
+{% block extra_js %}
+{% endblock %}
+
+</body>
+</html>

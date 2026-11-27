@@ -1,0 +1,342 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+{{ customer.name }} | MediCare
+{% endblock %}
+
+
+{% block content %}
+
+<div class="detail-page">
+
+
+    <!-- HEADER -->
+
+    <div class="detail-page-header">
+
+        <div>
+
+            <a
+                href="{% url 'customer_list' %}"
+                class="back-link">
+
+                ← Back to Customers
+
+            </a>
+
+
+            <span class="page-label">
+                CUSTOMER DETAILS
+            </span>
+
+
+            <h1>
+                {{ customer.name }}
+            </h1>
+
+
+            <p>
+                Customer information and contact details.
+            </p>
+
+        </div>
+
+
+        <a
+            href="{% url 'edit_customer' customer.pk %}"
+            class="primary-button">
+
+            ✎
+
+            Edit Customer
+
+        </a>
+
+    </div>
+
+
+    <!-- CARD -->
+
+    <div class="detail-card">
+
+
+        <!-- SUMMARY -->
+
+        <div class="medicine-summary">
+
+            <div class="large-medicine-avatar customer-large-avatar">
+
+                {{ customer.name|first|upper }}
+
+            </div>
+
+
+            <div class="medicine-summary-info">
+
+                <h2>
+                    {{ customer.name }}
+                </h2>
+
+
+                <p>
+                    Customer #{{ customer.pk }}
+                </p>
+
+
+                <span class="detail-category">
+
+                    Registered Customer
+
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="detail-sections">
+
+
+            <!-- CONTACT -->
+
+            <div class="detail-section">
+
+                <div class="detail-section-title">
+
+                    <span>
+                        01
+                    </span>
+
+                    <div>
+
+                        <h3>
+                            Contact Information
+                        </h3>
+
+                        <p>
+                            Customer communication details
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="detail-grid">
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Full Name
+                        </span>
+
+                        <strong>
+                            {{ customer.name }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Phone Number
+                        </span>
+
+                        <strong>
+                            {{ customer.phone }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Email Address
+                        </span>
+
+                        <strong>
+
+                            {% if customer.email %}
+                                {{ customer.email }}
+                            {% else %}
+                                —
+                            {% endif %}
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ADDRESS -->
+
+            <div class="detail-section">
+
+                <div class="detail-section-title">
+
+                    <span>
+                        02
+                    </span>
+
+                    <div>
+
+                        <h3>
+                            Address
+                        </h3>
+
+                        <p>
+                            Customer location information
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="detail-grid">
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Address
+                        </span>
+
+                        <strong>
+
+                            {% if customer.address %}
+                                {{ customer.address }}
+                            {% else %}
+                                —
+                            {% endif %}
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            City
+                        </span>
+
+                        <strong>
+
+                            {% if customer.city %}
+                                {{ customer.city }}
+                            {% else %}
+                                —
+                            {% endif %}
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            State
+                        </span>
+
+                        <strong>
+
+                            {% if customer.state %}
+                                {{ customer.state }}
+                            {% else %}
+                                —
+                            {% endif %}
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Pincode
+                        </span>
+
+                        <strong>
+
+                            {% if customer.pincode %}
+                                {{ customer.pincode }}
+                            {% else %}
+                                —
+                            {% endif %}
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="detail-footer">
+
+            <span>
+
+                Customer since
+                {{ customer.created_at|date:"d M Y" }}
+
+            </span>
+
+
+            <span>
+
+                Last updated
+                {{ customer.updated_at|date:"d M Y, h:i A" }}
+
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- DELETE -->
+
+    <div class="danger-zone">
+
+        <div>
+
+            <strong>
+                Delete Customer
+            </strong>
+
+            <p>
+                Permanently remove this customer from the system.
+            </p>
+
+        </div>
+
+
+        <a
+            href="{% url 'delete_customer' customer.pk %}"
+            class="danger-button">
+
+            Delete Customer
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,462 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+{{ medicine.name }} | MediCare
+{% endblock %}
+
+
+{% block content %}
+
+<div class="detail-page">
+
+    <!-- HEADER -->
+
+    <div class="detail-page-header">
+
+        <div>
+
+            <a
+                href="{% url 'medicine_list' %}"
+                class="back-link">
+
+                ← Back to Medicines
+
+            </a>
+
+            <span class="page-label">
+                MEDICINE DETAILS
+            </span>
+
+            <h1>
+                {{ medicine.name }}
+            </h1>
+
+            <p>
+                Complete information about this medicine.
+            </p>
+
+        </div>
+
+
+        <a
+            href="{% url 'edit_medicine' medicine.pk %}"
+            class="primary-button">
+
+            ✎
+
+            Edit Medicine
+
+        </a>
+
+    </div>
+
+
+    <!-- MAIN CARD -->
+
+    <div class="detail-card">
+
+        <!-- MEDICINE SUMMARY -->
+
+        <div class="medicine-summary">
+
+            <div class="large-medicine-avatar">
+
+                {{ medicine.name|first|upper }}
+
+            </div>
+
+
+            <div class="medicine-summary-info">
+
+                <h2>
+                    {{ medicine.name }}
+                </h2>
+
+                {% if medicine.generic_name %}
+
+                    <p>
+                        {{ medicine.generic_name }}
+                    </p>
+
+                {% endif %}
+
+
+                <span class="detail-category">
+
+                    {{ medicine.category.name }}
+
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- STATUS -->
+
+        <div class="detail-status">
+
+            {% if medicine.stock_quantity == 0 %}
+
+                <span class="status-badge out-stock">
+
+                    <span class="status-dot"></span>
+
+                    Out of Stock
+
+                </span>
+
+            {% elif medicine.stock_quantity <= medicine.minimum_stock %}
+
+                <span class="status-badge low-stock">
+
+                    <span class="status-dot"></span>
+
+                    Low Stock
+
+                </span>
+
+            {% else %}
+
+                <span class="status-badge in-stock">
+
+                    <span class="status-dot"></span>
+
+                    In Stock
+
+                </span>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- INFORMATION -->
+
+        <div class="detail-sections">
+
+
+            <!-- BASIC INFORMATION -->
+
+            <div class="detail-section">
+
+                <div class="detail-section-title">
+
+                    <span>
+                        01
+                    </span>
+
+                    <div>
+
+                        <h3>
+                            Basic Information
+                        </h3>
+
+                        <p>
+                            General medicine information
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="detail-grid">
+
+                    <div class="detail-item">
+
+                        <span>
+                            Medicine Name
+                        </span>
+
+                        <strong>
+                            {{ medicine.name }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Generic Name
+                        </span>
+
+                        <strong>
+
+                            {% if medicine.generic_name %}
+                                {{ medicine.generic_name }}
+                            {% else %}
+                                —
+                            {% endif %}
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Category
+                        </span>
+
+                        <strong>
+                            {{ medicine.category.name }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Manufacturer
+                        </span>
+
+                        <strong>
+
+                            {% if medicine.manufacturer %}
+                                {{ medicine.manufacturer }}
+                            {% else %}
+                                —
+                            {% endif %}
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Batch Number
+                        </span>
+
+                        <strong>
+                            {{ medicine.batch_number }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRICING -->
+
+            <div class="detail-section">
+
+                <div class="detail-section-title">
+
+                    <span>
+                        02
+                    </span>
+
+                    <div>
+
+                        <h3>
+                            Pricing & Inventory
+                        </h3>
+
+                        <p>
+                            Current pricing and stock levels
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="detail-grid">
+
+                    <div class="detail-item">
+
+                        <span>
+                            Purchase Price
+                        </span>
+
+                        <strong>
+                            ₹{{ medicine.purchase_price|floatformat:2 }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Selling Price
+                        </span>
+
+                        <strong class="detail-price">
+
+                            ₹{{ medicine.selling_price|floatformat:2 }}
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Current Stock
+                        </span>
+
+                        <strong>
+                            {{ medicine.stock_quantity }} units
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Minimum Stock Level
+                        </span>
+
+                        <strong>
+                            {{ medicine.minimum_stock }} units
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DATES -->
+
+            <div class="detail-section">
+
+                <div class="detail-section-title">
+
+                    <span>
+                        03
+                    </span>
+
+                    <div>
+
+                        <h3>
+                            Dates
+                        </h3>
+
+                        <p>
+                            Manufacturing and expiry information
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="detail-grid">
+
+                    <div class="detail-item">
+
+                        <span>
+                            Manufacture Date
+                        </span>
+
+                        <strong>
+
+                            {% if medicine.manufacture_date %}
+                                {{ medicine.manufacture_date|date:"d M Y" }}
+                            {% else %}
+                                —
+                            {% endif %}
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Expiry Date
+                        </span>
+
+                        <strong>
+                            {{ medicine.expiry_date|date:"d M Y" }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            {% if medicine.description %}
+
+            <div class="detail-section">
+
+                <div class="detail-section-title">
+
+                    <span>
+                        04
+                    </span>
+
+                    <div>
+
+                        <h3>
+                            Description
+                        </h3>
+
+                        <p>
+                            Additional medicine information
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="description-box">
+
+                    {{ medicine.description|linebreaks }}
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="detail-footer">
+
+            <span>
+
+                Added
+                {{ medicine.created_at|date:"d M Y" }}
+
+            </span>
+
+
+            <span>
+
+                Last updated
+                {{ medicine.updated_at|date:"d M Y, h:i A" }}
+
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

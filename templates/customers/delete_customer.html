@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+Delete Customer | MediCare
+{% endblock %}
+
+
+{% block content %}
+
+<div class="delete-page">
+
+
+    <div class="delete-card">
+
+        <div class="delete-icon">
+            !
+        </div>
+
+
+        <span class="page-label">
+            DELETE CUSTOMER
+        </span>
+
+
+        <h1>
+            Delete {{ customer.name }}?
+        </h1>
+
+
+        <p>
+            This action will permanently remove this customer
+            from the system.
+        </p>
+
+
+        <div class="delete-customer-preview">
+
+            <div class="customer-table-avatar">
+
+                {{ customer.name|first|upper }}
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    {{ customer.name }}
+                </strong>
+
+                <span>
+                    {{ customer.phone }}
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            <div class="delete-actions">
+
+                <a
+                    href="{% url 'customer_detail' customer.pk %}"
+                    class="secondary-button">
+
+                    Cancel
+
+                </a>
+
+
+                <button
+                    type="submit"
+                    class="danger-confirm-button">
+
+                    Yes, Delete Customer
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
